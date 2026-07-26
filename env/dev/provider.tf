@@ -1,10 +1,10 @@
 terraform {
   backend "azurerm" {
-    resource_group_name="MyResourceGroup"
+    resource_group_name  = "MyResourceGroup"
     storage_account_name = "mystorageaccount51"
-    container_name = "ram"
-    key="om.tfstatefile"
-    
+    container_name       = "ram"
+    key                  = "dev.tfstatefile"
+
   }
   required_version = ">= 1.9.0"
 
@@ -18,5 +18,5 @@ terraform {
 
 provider "azurerm" {
   features {}
-  subscription_id ="0cce191c-96fe-47d5-a2f4-6358dce7ce1b"
+  subscription_id = "0cce191c-96fe-47d5-a2f4-6358dce7ce1b"
 }

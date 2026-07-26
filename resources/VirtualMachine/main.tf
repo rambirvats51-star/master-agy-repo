@@ -1,7 +1,5 @@
 resource "azurerm_network_interface" "nic" {
-
-  for_each = var.vm
-
+  for_each            = var.vm
   name                = each.value.nic_name
   location            = each.value.location
   resource_group_name = each.value.resource_group_name
@@ -9,16 +7,13 @@ resource "azurerm_network_interface" "nic" {
   ip_configuration {
     name                          = "internal"
     subnet_id                     = data.azurerm_subnet.subnet[each.key].id
-     public_ip_address_id=data.azurerm_public_ip.pip[each.key].id
+    public_ip_address_id          = lookup(each.value, "pip_name", null) != null ? data.azurerm_public_ip.pip[each.key].id : null
     private_ip_address_allocation = "Dynamic"
-
   }
 }
 
 resource "azurerm_virtual_machine" "vm" {
-
-  for_each = var.vm
-
+  for_each            = var.vm
   name                = each.value.vm_name
   location            = each.value.location
   resource_group_name = each.value.resource_group_name
@@ -28,10 +23,6 @@ resource "azurerm_virtual_machine" "vm" {
   ]
 
   vm_size = each.value.vm_size
-
-  # delete_os_disk_on_termination    = true
-  # delete_data_disks_on_termination = truecls
-
 
   storage_image_reference {
     publisher = each.value.image.publisher
@@ -47,10 +38,10 @@ resource "azurerm_virtual_machine" "vm" {
   }
 
   os_profile {
-  computer_name  = each.value.os.computer_name
-  admin_username = each.value.os.admin_username
-  admin_password = each.value.os.admin_password
-}
+    computer_name  = each.value.os.computer_name
+    admin_username = each.value.os.admin_username
+    admin_password = each.value.os.admin_password
+  }
 
   os_profile_linux_config {
     disable_password_authentication = false

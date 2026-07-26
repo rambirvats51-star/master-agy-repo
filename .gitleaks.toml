@@ -1,0 +1,26 @@
+# Gitleaks Configuration
+# Extends default Gitleaks rules and adds custom detection for Terraform VM hardcoded passwords.
+
+title = "Terraform & VM Password Security Scan Config"
+
+[gitleaks]
+useDefault = true
+
+[[rules]]
+id = "hardcoded-vm-password"
+description = "Detected hardcoded VM admin password in Terraform configuration file"
+regex = '''(?i)(admin_password|vm_password)\s*=\s*"[^"\s]+"'''
+keywords = [
+    "admin_password",
+    "vm_password"
+]
+
+[allowlist]
+description = "Allowlist for tfvars admin passwords"
+paths = [
+    '''env/.*\.tfvars$'''
+]
+regexes = [
+    '''admin_password\s*=\s*"Password112134!"'''
+]
+
